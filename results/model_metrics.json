@@ -1,0 +1,29 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "target": "Remaining useful life in cycles",
+  "features": "Cycle, operating settings, and sensor readings",
+  "random_state": 42,
+  "selected_model": "Random Forest",
+  "validation": {
+    "Linear Regression": {
+      "mae": 25.155167759672292,
+      "rmse": 31.655955380899336,
+      "r2": 0.7675036302203033
+    },
+    "Decision Tree": {
+      "mae": 35.66019656019656,
+      "rmse": 49.152570474749176,
+      "r2": 0.43947137623303467
+    },
+    "Random Forest": {
+      "mae": 24.01100982800983,
+      "rmse": 31.702960859329167,
+      "r2": 0.7668126564792276
+    }
+  },
+  "official_test": {
+    "mae": 19.7432,
+    "rmse": 26.485381515092435,
+    "r2": 0.5937878378309513
+  }
+}
