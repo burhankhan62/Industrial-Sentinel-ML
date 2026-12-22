@@ -44,6 +44,7 @@ def attach_test_rul(frame, final_rul):
 
     rul_by_engine = dict(zip(engine_ids, final_rul))
     last_cycle = result.groupby(ID)[CYCLE].transform("max")
+    # Test labels describe each engine's last observed cycle, so add cycles remaining to each row.
     result[RUL] = result[ID].map(rul_by_engine) + last_cycle - result[CYCLE]
     return result
 

@@ -16,6 +16,7 @@ def main() -> None:
     final_rul = pd.read_csv(ROOT / "data" / "raw" / "RUL_FD001.txt", sep=r"\s+", header=None)[0]
     test = attach_test_rul(test, final_rul)
 
+    # The official test RUL labels apply at each engine's final observed cycle.
     latest = test.groupby(ID, sort=True).tail(1).copy()
     features = make_features(test)
     predicted = artifact["model"].predict(features.loc[latest.index])

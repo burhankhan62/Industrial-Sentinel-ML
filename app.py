@@ -74,10 +74,12 @@ with tab_history:
             engineered = make_features(source)
             row_order = source.assign(input_row=range(len(source)))
             latest_indices = row_order.groupby("engine_id")["input_row"].idxmax()
+            # Report the newest uploaded reading for each engine.
             latest = source.loc[latest_indices].copy().reset_index(drop=True)
             latest_features = engineered.iloc[latest_indices.to_numpy()].reset_index(drop=True)
             predictions = model.predict(latest_features)
             output = latest[["engine_id", "cycle"]].copy()
+            # RUL cannot be negative; clip only the displayed estimates.
             output["predicted_RUL_cycles"] = predictions.clip(0).round(1)
             st.dataframe(
                 output,
